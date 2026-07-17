@@ -1,0 +1,54 @@
+@page "/register"
+@inject AuthApi Auth
+
+<PageTitle>Create an account · learnspace</PageTitle>
+
+<section class="auth-page">
+    <div class="auth-aside register-aside"><span class="aside-spark">✦</span><p class="eyebrow">Your space, your pace</p><h1>Start something<br />worth returning to.</h1><p>Join as a learner or create a focused space for the people you teach.</p><div class="aside-steps"><span><b>01</b> Set your direction</span><span><b>02</b> Confirm your email</span><span><b>03</b> Begin</span></div></div>
+    <div class="auth-card-wrap">
+        <div class="auth-card">
+            <p class="eyebrow">Create account</p>
+            <h1>Let’s make it official.</h1>
+            <p class="auth-intro">Choose the space that fits how you want to learn or teach.</p>
+            <div class="form-stack">
+                <label for="register-name">Display name</label>
+                <input id="register-name" @bind="displayName" autocomplete="name" placeholder="What should we call you?" />
+                <label for="register-email">Email address</label>
+                <input id="register-email" @bind="email" autocomplete="email" placeholder="you@example.com" type="email" />
+                <label for="register-password">Password</label>
+                <input id="register-password" @bind="password" autocomplete="new-password" placeholder="At least 12 characters" type="password" />
+                <label>I’m joining as</label>
+                <div class="role-choice">
+                    <button class="role-button @(role == "Student" ? "selected" : null)" @onclick="SelectStudent"><span aria-hidden="true">⌁</span><strong>Student</strong><small>Learn at your pace</small></button>
+                    <button class="role-button @(role == "Tutor" ? "selected" : null)" @onclick="SelectTutor"><span aria-hidden="true">✦</span><strong>Tutor</strong><small>Guide learners</small></button>
+                </div>
+                @if (message is not null) { <p class="form-alert @(isSuccess ? "success" : null)" role="alert">@message</p> }
+                <button class="button button-primary button-full" @onclick="RegisterAsync" disabled="@isSubmitting">@(isSubmitting ? "Creating your space…" : "Create account") <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="form-footer">Already part of learnspace? <a href="/login">Log in</a></p>
+        </div>
+    </div>
+</section>
+
+@code {
+    private string email = string.Empty;
+    private string displayName = string.Empty;
+    private string password = string.Empty;
+    private string role = "Student";
+    private string? message;
+    private bool isSubmitting;
+    private bool isSuccess;
+
+    private void SelectStudent() => role = "Student";
+    private void SelectTutor() => role = "Tutor";
+
+    private async Task RegisterAsync()
+    {
+        if (isSubmitting) return;
+        isSubmitting = true;
+        message = await Auth.RegisterAsync(new RegisterRequest(email, password, displayName, role));
+        isSuccess = message is null;
+        if (isSuccess) message = "Account created. Check your email to confirm it, then come back and log in.";
+        isSubmitting = false;
+    }
+}

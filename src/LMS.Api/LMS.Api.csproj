@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk.Web"><PropertyGroup><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup><ProjectReference Include="..\LMS.Application\LMS.Application.csproj" /><ProjectReference Include="..\LMS.BlazorClient\LMS.BlazorClient.csproj" /><ProjectReference Include="..\LMS.Infrastructure\LMS.Infrastructure.csproj" /><ProjectReference Include="..\LMS.Shared\LMS.Shared.csproj" /></ItemGroup><ItemGroup><PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.14" /><PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="9.0.14" /><PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.14">
+  <PrivateAssets>all</PrivateAssets>
+  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+</PackageReference></ItemGroup></Project>

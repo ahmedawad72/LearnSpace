@@ -1,0 +1,15 @@
+@page "/"
+
+<PageTitle>learnspace</PageTitle>
+
+<AuthorizeView>
+    <Authorized Context="authenticationState">
+        <AuthorizeView Roles="Student">
+            <Authorized Context="studentAuthenticationState"><StudentHome /></Authorized>
+        </AuthorizeView>
+        <AuthorizeView Roles="Tutor">
+            <Authorized Context="tutorAuthenticationState"><TutorHome /></Authorized>
+        </AuthorizeView>
+    </Authorized>
+    <NotAuthorized><WelcomeHome /></NotAuthorized>
+</AuthorizeView>

@@ -1,0 +1,44 @@
+@inherits LayoutComponentBase
+@inject AuthApi Auth
+@inject NavigationManager Navigation
+
+<div class="app-shell">
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="LMS home">
+            <span class="brand-mark" aria-hidden="true">L</span>
+            <span>learn<span class="brand-accent">space</span></span>
+        </a>
+
+        <nav class="topnav" aria-label="Main navigation">
+            <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
+            <AuthorizeView>
+                <Authorized Context="authenticationState">
+                    <span class="account-pill" title="Signed in account">
+                        <span class="account-avatar" aria-hidden="true">@Initial(authenticationState.User.Identity?.Name)</span>
+                        <span>@authenticationState.User.Identity?.Name</span>
+                    </span>
+                    <button class="button button-quiet" @onclick="LogoutAsync">Log out</button>
+                </Authorized>
+                <NotAuthorized>
+                    <NavLink href="/login">Log in</NavLink>
+                    <NavLink class="button button-small" href="/register">Get started</NavLink>
+                </NotAuthorized>
+            </AuthorizeView>
+        </nav>
+    </header>
+
+    <main class="page-content">
+        @Body
+    </main>
+</div>
+
+@code {
+    private async Task LogoutAsync()
+    {
+        await Auth.LogoutAsync();
+        Navigation.NavigateTo("/", forceLoad: true);
+    }
+
+    private static string Initial(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? "?" : value[..1].ToUpperInvariant();
+}

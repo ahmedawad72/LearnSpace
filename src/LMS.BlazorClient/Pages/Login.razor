@@ -1,0 +1,46 @@
+@page "/login"
+@inject AuthApi Auth
+@inject NavigationManager Navigation
+
+<PageTitle>Log in · learnspace</PageTitle>
+
+<section class="auth-page">
+    <div class="auth-aside login-aside"><span class="aside-spark">✦</span><p class="eyebrow">Welcome back</p><h1>Pick up where<br />your curiosity left off.</h1><p>One calm place for your learning and teaching journey.</p></div>
+    <div class="auth-card-wrap">
+        <div class="auth-card">
+            <p class="eyebrow">Log in</p>
+            <h1>Good to see you.</h1>
+            <p class="auth-intro">Use your account to return to your personal workspace.</p>
+            <div class="form-stack">
+                <label for="login-email">Email address</label>
+                <input id="login-email" @bind="email" autocomplete="email" placeholder="you@example.com" type="email" />
+                <label for="login-password">Password</label>
+                <input id="login-password" @bind="password" autocomplete="current-password" placeholder="Your password" type="password" @onkeydown="HandleKeyDown" />
+                @if (message is not null) { <p class="form-alert" role="alert">@message</p> }
+                <button class="button button-primary button-full" @onclick="LoginAsync" disabled="@isSubmitting">@(isSubmitting ? "Signing you in…" : "Log in") <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="form-footer">New here? <a href="/register">Create an account</a></p>
+        </div>
+    </div>
+</section>
+
+@code {
+    private string email = string.Empty;
+    private string password = string.Empty;
+    private string? message;
+    private bool isSubmitting;
+
+    private async Task LoginAsync()
+    {
+        if (isSubmitting) return;
+        isSubmitting = true;
+        message = await Auth.LoginAsync(new LoginRequest(email, password));
+        isSubmitting = false;
+        if (message is null) Navigation.NavigateTo("/");
+    }
+
+    private async Task HandleKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter") await LoginAsync();
+    }
+}

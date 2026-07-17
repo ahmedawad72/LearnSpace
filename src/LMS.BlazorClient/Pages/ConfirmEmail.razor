@@ -1,0 +1,16 @@
+@page "/confirm-email"
+@inject AuthApi Auth
+<PageTitle>Confirm email</PageTitle>
+<h1>Email confirmation</h1>
+<p>@message</p>
+@code {
+    [SupplyParameterFromQuery] public string? UserId { get; set; }
+    [SupplyParameterFromQuery] public string? Token { get; set; }
+    private string message = "Confirming your email…";
+    protected override async Task OnParametersSetAsync()
+    {
+        if (string.IsNullOrWhiteSpace(UserId) || string.IsNullOrWhiteSpace(Token)) { message = "The confirmation link is incomplete."; return; }
+        var error = await Auth.ConfirmEmailAsync(new ConfirmEmailRequest(UserId, Token));
+        message = error ?? "Your email is confirmed. You can now sign in.";
+    }
+}
