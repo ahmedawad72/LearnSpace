@@ -205,6 +205,20 @@ namespace LMS.Infrastructure.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "8f14e45f-ceea-4d1d-a91d-000000000001",
+                            Name = "Student",
+                            NormalizedName = "STUDENT"
+                        },
+                        new
+                        {
+                            Id = "8f14e45f-ceea-4d1d-a91d-000000000002",
+                            Name = "Tutor",
+                            NormalizedName = "TUTOR"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

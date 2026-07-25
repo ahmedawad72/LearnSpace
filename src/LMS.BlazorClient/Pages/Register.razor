@@ -16,7 +16,7 @@
                 <label for="register-email">Email address</label>
                 <input id="register-email" @bind="email" autocomplete="email" placeholder="you@example.com" type="email" />
                 <label for="register-password">Password</label>
-                <input id="register-password" @bind="password" autocomplete="new-password" placeholder="At least 12 characters" type="password" />
+                <input id="register-password" @bind="password" autocomplete="new-password" placeholder="At least 8 characters" type="password" />
                 <label>I’m joining as</label>
                 <div class="role-choice">
                     <button class="role-button @(role == "Student" ? "selected" : null)" @onclick="SelectStudent"><span aria-hidden="true">⌁</span><strong>Student</strong><small>Learn at your pace</small></button>

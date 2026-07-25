@@ -40,5 +40,18 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
             e.HasIndex(x => x.TokenHash).IsUnique(); e.HasIndex(x => new { x.UserId, x.ExpiresUtc });
             e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
         });
+        builder.Entity<IdentityRole>().HasData(
+        new IdentityRole
+        {
+            Id = "8f14e45f-ceea-4d1d-a91d-000000000001",
+            Name = "Student",
+            NormalizedName = "STUDENT",
+        },
+        new IdentityRole
+        {
+            Id = "8f14e45f-ceea-4d1d-a91d-000000000002",
+            Name = "Tutor",
+            NormalizedName = "TUTOR",
+        });
     }
 }

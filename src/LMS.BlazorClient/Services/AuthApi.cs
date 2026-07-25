@@ -31,7 +31,8 @@ public sealed class AuthApi(IHttpClientFactory clients, JwtAuthenticationStatePr
     }
     public async Task<bool> TryRefreshAsync(CancellationToken cancellationToken = default)
     {
-        var message = new HttpRequestMessage(HttpMethod.Post, "api/auth/refresh"); message.SetBrowserRequestCredentials(BrowserRequestCredentials.Include);
+        var message = new HttpRequestMessage(HttpMethod.Post, "api/auth/refresh"); 
+        message.SetBrowserRequestCredentials(BrowserRequestCredentials.Include);
         var response = await Client.SendAsync(message, cancellationToken);
         if (!response.IsSuccessStatusCode) return false;
         var token = await response.Content.ReadFromJsonAsync<TokenResponse>(cancellationToken);
@@ -39,7 +40,8 @@ public sealed class AuthApi(IHttpClientFactory clients, JwtAuthenticationStatePr
     }
     public async Task LogoutAsync(CancellationToken cancellationToken = default)
     {
-        var message = new HttpRequestMessage(HttpMethod.Post, "api/auth/logout"); message.SetBrowserRequestCredentials(BrowserRequestCredentials.Include);
+        var message = new HttpRequestMessage(HttpMethod.Post, "api/auth/logout");
+        message.SetBrowserRequestCredentials(BrowserRequestCredentials.Include);
         await Client.SendAsync(message, cancellationToken); await state.ClearAsync();
     }
     private static async Task<string> ErrorAsync(HttpResponseMessage response) => $"Request failed ({(int)response.StatusCode}): {await response.Content.ReadAsStringAsync()}";

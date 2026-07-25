@@ -23,7 +23,7 @@ public static class DependencyInjection
       
         services.AddIdentity<AppUser, IdentityRole>(o =>
         {   o.SignIn.RequireConfirmedEmail = true;
-            o.Password.RequiredLength = 12;
+            o.Password.RequiredLength = 8;
             o.Password.RequireNonAlphanumeric = true;
         })
           .AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
